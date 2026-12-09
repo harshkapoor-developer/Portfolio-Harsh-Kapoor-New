@@ -1,0 +1,14 @@
+{
+  "name": "harsh-kapoor-portfolio",
+  "version": "1.0.0",
+  "description": "Harsh Kapoor — AI/ML & Full-Stack Portfolio with scroll-driven frame animation and glassmorphism UI.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

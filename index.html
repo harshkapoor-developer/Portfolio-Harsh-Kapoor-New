@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harsh Kapoor — AI/ML &amp; Full-Stack Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fixed Scroll-Driven Animation Canvas Background -->
+  <div class="canvas-stage" aria-hidden="true">
+    <canvas id="frame-canvas"></canvas>
+  </div>
+
+  <!-- Glassmorphism Navigation Bar -->
+  <header class="glass-nav">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-monogram">HK</span>
+        <span class="brand-name">HARSH KAPOOR</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn-hire">Hire Me <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </header>
+
+  <!-- Scrollable Glassmorphism Portfolio Overlay -->
+  <main class="portfolio-scroll">
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="eyebrow-pill">AI/ML ENGINEER &bull; GENAI DEVELOPER &bull; FULL-STACK</div>
+          <h1 class="hero-title">
+            Building<br />
+            <span class="gradient-text">Intelligent AI</span><br />
+            for the Real World.
+          </h1>
+          <p class="hero-desc">
+            I design and build AI/ML, GenAI and full-stack solutions &mdash; from agentic RAG systems and domain LLMs to computer vision and production-ready web apps.
+          </p>
+
+          <div class="hero-stack-row">
+            <span class="stack-chip"><span class="dot dot-yellow"></span>Python</span>
+            <span class="stack-chip"><span class="dot dot-cyan"></span>React</span>
+            <span class="stack-chip"><span class="dot dot-emerald"></span>FastAPI</span>
+            <span class="stack-chip"><span class="dot dot-violet"></span>LangChain</span>
+            <span class="stack-chip"><span class="dot dot-blue"></span>Docker</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">View Projects <span aria-hidden="true">&rarr;</span></a>
+            <a href="#contact" class="btn-glass">Download CV <span aria-hidden="true">&darr;</span></a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num">03</span>
+              <span class="stat-label">Internships</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num">3+</span>
+              <span class="stat-label">AI Projects</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num">7+</span>
+              <span class="stat-label">Certifications</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center left open for the scroll-animated portrait -->
+        <div class="hero-center-spacer" aria-hidden="true"></div>
+
+        <!-- Floating Glass Cards around Hero -->
+        <div class="hero-right-cards">
+          <div class="glass-card hero-mini-card">
+            <div class="mini-card-label">EDUCATION</div>
+            <div class="mini-card-line"><strong>B.Tech (AI &amp; ML)</strong></div>
+            <div class="mini-card-sub">LNCT, Bhopal &bull; CGPA: 7.38/10</div>
+            <div class="mini-card-line mt-sm"><strong>Diploma (CSE)</strong></div>
+            <div class="mini-card-sub">Govt. Polytechnic, Bareli &bull; CGPA: 8.68/10</div>
+          </div>
+
+          <div class="glass-card hero-mini-card">
+            <div class="mini-card-label">EXPERIENCE</div>
+            <div class="mini-card-line"><strong>3 Internships</strong></div>
+            <div class="mini-card-sub">Vayuron &bull; SmartBridge &bull; ML</div>
+            <div class="mini-sparkline" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="glass-card hero-mini-card">
+            <div class="mini-card-label">TECH STACK</div>
+            <div class="mini-tags-grid">
+              <span>Python</span><span>React</span><span>Django</span><span>DRF</span>
+              <span>PostgreSQL</span><span>Docker</span><span>AWS</span><span>MLflow</span>
+            </div>
+          </div>
+
+          <div class="hero-bottom-pair">
+            <div class="glass-card hero-mini-card">
+              <div class="mini-card-label">LOCATION</div>
+              <div class="mini-card-line"><strong>Bhopal,</strong></div>
+              <div class="mini-card-sub">Madhya Pradesh<br />(Open to Relocate)</div>
+            </div>
+            <a href="mailto:harshkapoor8461@gmail.com" class="glass-card hero-mini-card card-link">
+              <div class="mini-card-label">CONTACT</div>
+              <div class="mini-card-sub">harshkapoor8461@<br />gmail.com</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WHAT I BUILD -->
+    <section id="expertise" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="heading-line"></span>
+          <h2>What I Build</h2>
+          <span class="heading-line"></span>
+        </div>
+
+        <div class="grid-4">
+          <article class="glass-card build-card">
+            <div class="build-icon icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+            </div>
+            <h3>Agentic AI &amp; RAG</h3>
+            <p>Enterprise knowledge assistants, LlamaIndex ingestion, hybrid BM25 + vector search.</p>
+            <span class="card-arrow" aria-hidden="true">&rarr;</span>
+          </article>
+
+          <article class="glass-card build-card">
+            <div class="build-icon icon-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3M20 9h3m-3 6h3"/></svg>
+            </div>
+            <h3>LLM Fine-Tuning</h3>
+            <p>Hugging Face Transformers, PyTorch, LoRA/QLoRA.</p>
+            <span class="card-arrow" aria-hidden="true">&rarr;</span>
+          </article>
+
+          <article class="glass-card build-card">
+            <div class="build-icon icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg>
+            </div>
+            <h3>Machine Learning &amp; Computer Vision</h3>
+            <p>OpenCV, InsightFace, E-KYC, fraud detection.</p>
+            <span class="card-arrow" aria-hidden="true">&rarr;</span>
+          </article>
+
+          <article class="glass-card build-card">
+            <div class="build-icon icon-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2M8 9l-2 2 2 2m8-4l2 2-2 2m-3-5l-2 6"/></svg>
+            </div>
+            <h3>AI Full-Stack Apps</h3>
+            <p>FastAPI / Django REST Framework, React.js, Tailwind CSS.</p>
+            <span class="card-arrow" aria-hidden="true">&rarr;</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ARCHITECTURE PIPELINES -->
+    <section class="section">
+      <div class="container stack-gap">
+        <!-- Pipeline 1: Agentic RAG Pipeline -->
+        <div class="glass-card pipeline-card">
+          <div class="pipeline-info">
+            <h3>Agentic RAG Pipeline</h3>
+            <p class="pipeline-sub">Enterprise documents to intelligent answers.</p>
+            <ul class="check-list">
+              <li>LlamaIndex + Vector Search</li>
+              <li>Reranking &amp; LangGraph</li>
+              <li>Evaluation with MLflow</li>
+              <li>OpenAI, Azure, AWS</li>
+            </ul>
+          </div>
+          <div class="pipeline-diagram">
+            <div class="rag-flow">
+              <div class="rag-col">
+                <div class="glass-node">Enterprise Docs</div>
+                <div class="glass-node">LlamaIndex</div>
+                <div class="glass-node">Embeddings</div>
+                <div class="glass-node">BM25 + Vector</div>
+              </div>
+              <div class="flow-connector" aria-hidden="true">&rarr;</div>
+              <div class="rag-center-col">
+                <div class="glass-node node-accent-top">MCP Tools</div>
+                <div class="flow-connector-vert" aria-hidden="true">&darr;</div>
+                <div class="glass-node node-highlight">Reranking &amp; LangGraph</div>
+              </div>
+              <div class="flow-connector" aria-hidden="true">&rarr;</div>
+              <div class="rag-output-col">
+                <div class="glass-node node-glow">LLM Answer</div>
+              </div>
+            </div>
+            <div class="glass-node diagram-footer">
+              Vector DB: ChromaDB, FAISS, Pinecone &nbsp;|&nbsp; FastAPI + Streamlit, Docker
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipeline 2: MLOps & Deployment -->
+        <div class="glass-card pipeline-card">
+          <div class="pipeline-info">
+            <h3>MLOps &amp; Deployment</h3>
+            <p class="pipeline-sub">Scalable ML systems in production.</p>
+            <ul class="check-list">
+              <li>Dockerized Services</li>
+              <li>CI/CD with GitHub Actions</li>
+              <li>AWS / Azure / OCI</li>
+            </ul>
+          </div>
+          <div class="pipeline-diagram">
+            <div class="mlops-row">
+              <div class="glass-node"><strong>Clients</strong><span>(Web, Streamlit)</span></div>
+              <div class="glass-node"><strong>API Layer</strong><span>(FastAPI / Django)</span></div>
+              <div class="glass-node"><strong>Services</strong><span>(ML, RAG, E-KYC)</span></div>
+              <div class="glass-node"><strong>Data Layer</strong><span>(PostgreSQL, MongoDB)</span></div>
+            </div>
+            <div class="glass-node diagram-band">Infrastructure</div>
+            <div class="mlops-row">
+              <div class="glass-node">AWS SageMaker</div>
+              <div class="glass-node">AWS Bedrock</div>
+              <div class="glass-node">Azure OpenAI</div>
+              <div class="glass-node">Docker</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipeline 3: Full-Stack Deployment -->
+        <div class="glass-card pipeline-card">
+          <div class="pipeline-info">
+            <h3>Full-Stack Deployment</h3>
+            <p class="pipeline-sub">Scalable ML systems in production.</p>
+            <ul class="check-list">
+              <li>Build ML / LLM Models</li>
+              <li>Wrap with Python APIs</li>
+              <li>React.js + Tailwind UI</li>
+              <li>Test, Debug &amp; Git</li>
+              <li>Ship with Docker</li>
+            </ul>
+          </div>
+          <div class="pipeline-diagram deploy-flow">
+            <div class="glass-node stage-box">
+              <span class="stage-tag">NOTEBOOK</span>
+              <div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+            <div class="flow-connector" aria-hidden="true">&rarr;</div>
+            <div class="glass-node stage-eval">
+              <div class="eval-head"><span>Eval</span><span class="eval-badge">MLflow</span></div>
+              <div class="eval-chart" aria-hidden="true">
+                <svg viewBox="0 0 180 60" preserveAspectRatio="none"><path d="M0 50 Q 30 35, 60 38 T 120 18 T 180 8" fill="none" stroke="#38bdf8" stroke-width="2.2"/><path d="M0 55 Q 40 48, 80 42 T 140 28 T 180 20" fill="none" stroke="#a855f7" stroke-width="1.8"/></svg>
+              </div>
+            </div>
+            <div class="flow-connector" aria-hidden="true">&rarr;</div>
+            <div class="glass-node infra-list">
+              <div class="mini-card-label">INFRASTRUCTURE</div>
+              <span>AWS EC2</span>
+              <span>AWS SageMaker</span>
+              <span>Docker</span>
+              <span>GitHub Actions</span>
+              <span>MLflow Tracking</span>
+              <span>Azure OpenAI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipeline 4: Full-Stack AI Apps -->
+        <div class="glass-card pipeline-card">
+          <div class="pipeline-info">
+            <h3>Full-Stack AI Apps</h3>
+            <p class="pipeline-sub">From modern code to a usable product.</p>
+            <ul class="check-list">
+              <li>Build ML / LLM Models</li>
+              <li>Wrap with Python APIs</li>
+              <li>Test, Debug &amp; Git</li>
+              <li>Ship with Docker</li>
+            </ul>
+          </div>
+          <div class="pipeline-diagram deploy-flow">
+            <div class="glass-node stage-box">
+              <span class="stage-tag">NOTE</span>
+              <div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+            <div class="flow-connector" aria-hidden="true">&rarr;</div>
+            <div class="glass-node stage-eval">
+              <div class="eval-head"><span>Testing</span><span class="eval-badge">CI/CD</span></div>
+              <div class="eval-chart" aria-hidden="true">
+                <svg viewBox="0 0 140 50" preserveAspectRatio="none"><polyline points="0,42 28,34 56,36 84,22 112,18 140,10" fill="none" stroke="#60a5fa" stroke-width="2"/></svg>
+              </div>
+            </div>
+            <div class="flow-connector" aria-hidden="true">&rarr;</div>
+            <div class="glass-node stage-eval">
+              <div class="eval-head"><span>Eval</span><span class="deploy-pill">Deploy</span></div>
+              <div class="eval-chart" aria-hidden="true">
+                <svg viewBox="0 0 140 50" preserveAspectRatio="none"><path d="M0 44 Q 35 30, 70 26 T 140 8" fill="none" stroke="#38bdf8" stroke-width="2.2"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EDUCATION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="heading-line"></span>
+          <h2>Education</h2>
+          <span class="heading-line"></span>
+        </div>
+
+        <div class="grid-2">
+          <article class="glass-card edu-card">
+            <div class="edu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.8 2.7 3 6 3s6-1.2 6-3v-5.5"/></svg>
+            </div>
+            <div>
+              <h3>B.Tech &ndash; Computer Science &amp; Engineering<br /><span>(Artificial Intelligence &amp; Machine Learning)</span></h3>
+              <p class="edu-meta">LNCT, Bhopal &nbsp;|&nbsp; June 2026 &nbsp;|&nbsp; <strong>CGPA: 7.38 / 10</strong></p>
+            </div>
+          </article>
+
+          <article class="glass-card edu-card">
+            <div class="edu-icon icon-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.8 2.7 3 6 3s6-1.2 6-3v-5.5"/></svg>
+            </div>
+            <div>
+              <h3>Diploma &ndash; Computer Science Engineering</h3>
+              <p class="edu-sub">Government Polytechnic College, Bareli</p>
+              <p class="edu-meta">May 2023 &nbsp;|&nbsp; <strong>CGPA: 8.68 / 10</strong></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-2 mt-md">
+          <article class="glass-card edu-compact">
+            <h4>Higher Secondary (12th)</h4>
+            <p>Maria Vidhya Sadan &nbsp;|&nbsp; 2022 &nbsp;|&nbsp; <strong>86.8%</strong></p>
+          </article>
+          <article class="glass-card edu-compact">
+            <h4>Secondary (10th)</h4>
+            <p>Maria Vidhya Sadan, Bareli (CBSE) &nbsp;|&nbsp; July 2020 &nbsp;|&nbsp; <strong>CGPA: 6.4</strong></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WORK EXPERIENCE & INTERNSHIPS -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="heading-line"></span>
+          <h2>Work Experience &amp; Internships</h2>
+          <span class="heading-line"></span>
+        </div>
+
+        <div class="stack-gap-sm">
+          <article class="glass-card exp-card">
+            <div class="exp-badge-col">
+              <span class="exp-logo logo-blue">V</span>
+              <div>
+                <strong>Vayuron</strong>
+                <small>Advanced Systems</small>
+              </div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-header">
+                <h3>Full Stack Developer Intern &mdash; Vayuron Advanced Systems Pvt. Ltd.</h3>
+                <span class="date-pill">June 2026 - Aug 2026 (2 Months)</span>
+              </div>
+              <ul class="bullet-list">
+                <li>On-site internship.</li>
+                <li>Contributed to the design, development and deployment of a production-grade full-stack web application.</li>
+                <li>Built DRF APIs (PostgreSQL, JWT) and React 18 UIs; tested, debugged and used Git and GitHub.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="glass-card exp-card">
+            <div class="exp-badge-col">
+              <span class="exp-logo logo-cyan">S</span>
+              <div>
+                <strong>SmartBridge</strong>
+                <small>+ AICTE</small>
+              </div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-header">
+                <h3>Salesforce Developer Virtual Intern &mdash; SmartBridge (in collaboration with AICTE)</h3>
+                <span class="date-pill">May 2025 - Jul 2025 (8 Weeks)</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Completed Salesforce Developer with Agentblazer Champion: org setup, data management, security, automation and UI.</li>
+                <li>Completed Trailhead tasks: Apex Specialist, Object Relationships, LWC, Agentblazer Champion (AI agents).</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="glass-card exp-card">
+            <div class="exp-badge-col">
+              <span class="exp-logo logo-violet">A</span>
+              <div>
+                <strong>Acmegrade</strong>
+                <small>(IIT Bombay)</small>
+              </div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-header">
+                <h3>Machine Learning Intern &mdash; Acmegrade (IIT Bombay Collaboration)</h3>
+                <span class="date-pill">Feb 2024 - Mar 2024 (4 Weeks)</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Developed ML models in Python and Scikit-learn (preprocessing, feature engineering, training, evaluation).</li>
+                <li>Conducted exploratory data analysis (EDA) to support model selection.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SELECTED PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="heading-line"></span>
+          <h2>Selected Projects</h2>
+          <span class="heading-line"></span>
+        </div>
+
+        <div class="grid-3">
+          <article class="glass-card project-card">
+            <div class="project-visual icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+            </div>
+            <h3>Enterprise Knowledge Copilot (Agentic RAG)</h3>
+            <p>Agentic RAG assistant with LlamaIndex, LangGraph and hybrid search.</p>
+            <div class="project-footer">
+              <div class="pill-row"><span>LangChain</span><span>FastAPI</span><span>Docker</span></div>
+              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </article>
+
+          <article class="glass-card project-card">
+            <div class="project-visual icon-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+            </div>
+            <h3>Domain LLM Fine-Tuning Pipeline</h3>
+            <p>LoRA fine-tuning &amp; automated evaluation.</p>
+            <div class="project-footer">
+              <div class="pill-row"><span>PyTorch</span><span>MLflow</span><span>Hugging Face</span></div>
+              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </article>
+
+          <article class="glass-card project-card">
+            <div class="project-visual icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/></svg>
+            </div>
+            <h3>Identity Verification &amp; Fraud Detection</h3>
+            <p>E-KYC, face matching &amp; fraud analytics.</p>
+            <div class="project-footer">
+              <div class="pill-row"><span>OpenCV</span><span>XGBoost</span><span>Django</span></div>
+              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TECHNICAL SKILLS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="heading-line"></span>
+          <h2>Technical Skills</h2>
+          <span class="heading-line"></span>
+        </div>
+
+        <div class="grid-4">
+          <article class="glass-card skill-card">
+            <div class="skill-badge">&lt;/&gt;</div>
+            <div>
+              <h3>Languages &amp; Data</h3>
+              <p>Python, SQL, JavaScript, Pandas, NumPy, Excel</p>
+            </div>
+          </article>
+          <article class="glass-card skill-card">
+            <div class="skill-badge">ML</div>
+            <div>
+              <h3>ML &amp; DL</h3>
+              <p>Scikit-learn, XGBoost, PyTorch, TensorFlow</p>
+            </div>
+          </article>
+          <article class="glass-card skill-card">
+            <div class="skill-badge">AI</div>
+            <div>
+              <h3>GenAI &amp; LLMs</h3>
+              <p>LangChain, LlamaIndex, RAG, OpenAI</p>
+            </div>
+          </article>
+          <article class="glass-card skill-card">
+            <div class="skill-badge">API</div>
+            <div>
+              <h3>Frameworks &amp; Tools</h3>
+              <p>FastAPI, React, Docker, GitHub Actions</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CERTIFICATIONS & ACTIVITIES -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <article class="glass-card info-panel">
+            <h3>Certifications</h3>
+            <p class="panel-note">(With Date/Completion)</p>
+            <div class="pill-row mt-md">
+              <span>AWS Cloud</span>
+              <span>Cisco Networking</span>
+              <span>Salesforce</span>
+              <span>Infosys Springboard</span>
+            </div>
+          </article>
+
+          <article class="glass-card info-panel">
+            <h3>Activities &amp; Involvement</h3>
+            <ul class="bullet-list mt-sm">
+              <li>AI/ML Society &mdash; Member &amp; Project Contributor</li>
+              <li>Coding Club &mdash; Problem Solving &amp; Hackathons</li>
+              <li>Participated in multiple Hackathons (AI/ML &amp; Product)</li>
+              <li>Football &mdash; College Team</li>
+              <li>Interested in Geopolitics</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. HIGHLIGHTS & INTERESTS -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-3">
+          <article class="glass-card info-panel">
+            <h3>Key Highlights</h3>
+            <ul class="check-list mt-sm">
+              <li>2+ years of practical project experience (AI/ML, GenAI, CV, Full-Stack)</li>
+              <li>Built end-to-end, deployment-ready AI solutions (LLMs, RAG, E-KYC, Fraud Detection)</li>
+              <li>Experience across startups, product and academic collaborations (IIT Bombay)</li>
+            </ul>
+          </article>
+
+          <article class="glass-card info-panel">
+            <h3>Career Interest</h3>
+            <ul class="check-list mt-sm">
+              <li>AI Full-Stack Developer</li>
+              <li>Python Developer</li>
+              <li>AI / ML Engineer</li>
+              <li>Data Engineer (SQL, Python, Snowflake, Airflow, Databricks)</li>
+              <li>IT / Product Development</li>
+            </ul>
+          </article>
+
+          <article class="glass-card info-panel">
+            <h3>Additional Interests</h3>
+            <ul class="check-list mt-sm">
+              <li>Open to relocate anywhere in India</li>
+              <li>Apply &amp; Interview for AI/ML, Raisina Dialogue, ORF</li>
+              <li>Defense AI Projects (Interested in: ATC, Drones, Agentic Cybersecurity, POC IAM)</li>
+              <li>Fellowships: IVFP Thailand 2026, JNMF (Exploring)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CTA & FOOTER -->
+    <section id="contact" class="section cta-section">
+      <div class="container">
+        <div class="glass-card cta-glass-card">
+          <h2 class="cta-title">
+            Let&rsquo;s Build the Next<br />
+            <span class="gradient-text">Intelligent System.</span>
+          </h2>
+          <p class="cta-sub">
+            Have an AI idea, a model to ship, or a team that needs an AI engineer? Let&rsquo;s talk.
+          </p>
+          <a href="mailto:harshkapoor8461@gmail.com" class="btn-primary btn-lg">
+            Get in Touch <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <footer class="glass-footer">
+          <a href="https://linkedin.com/in/harshkapoor-aiml" target="_blank" rel="noopener noreferrer">linkedin.com/in/harshkapoor-aiml</a>
+          <a href="https://github.com/harshkapoor-developer" target="_blank" rel="noopener noreferrer">github.com/harshkapoor-developer</a>
+          <a href="mailto:harshkapoor8461@gmail.com">harshkapoor8461@gmail.com</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
