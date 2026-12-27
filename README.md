@@ -45,6 +45,7 @@ All motion effects respect `prefers-reduced-motion`, and hover effects only run 
 ## Design (foreground matches the mockup)
 - **Hero layout** — pill with sparkle icon, two-line headline with a gradient on "Intelligent AI", icon chips (Python, React, FastAPI, LangChain, Docker), gradient View Projects button, stats card with a glowing top edge.
 - **Right cards** — Education, Experience (progress segments + animated waveform), Tech Stack and Quick Info (location and email), each with a cyan-to-violet glowing edge. Every other card on the page gets a softer version of the same edge.
-- **Navigation** — brand mark, gradient "Hire Me" pill, and an underline that follows the section you are in.
+- **Navigation** — HK mark with a divider, a bold active link with a cyan underline that follows the section you are in, and a glowing blue-to-violet "Hire Me" pill.
+- **Architecture cards** — charcoal cards with a cyan glow on the top-left and violet on the bottom-right. Each has a label pill, a title with a gradient first word, and a check list. The Agentic RAG diagram is drawn on a fixed-ratio canvas with real connector lines and arrows (`.rag-diagram`), and stacks into a simple column on phones. The MLOps diagram has glowing boxes and an "Infrastructure & Orchestration" band with a network pattern.
 
 The background (black page behind the frame animation) is the original and is left untouched. Only the floating cards, text and foreground elements are styled.

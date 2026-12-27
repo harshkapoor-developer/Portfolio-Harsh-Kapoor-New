@@ -42,15 +42,16 @@
     <div class="nav-inner">
       <a href="#home" class="brand">
         <span class="brand-monogram">HK</span>
+        <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-name">HARSH KAPOOR</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#expertise">Expertise</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+        <a href="#home" data-text="Home">Home</a>
+        <a href="#about" data-text="About">About</a>
+        <a href="#expertise" data-text="Expertise">Expertise</a>
+        <a href="#projects" data-text="Projects">Projects</a>
+        <a href="#experience" data-text="Experience">Experience</a>
+        <a href="#contact" data-text="Contact">Contact</a>
       </nav>
       <a href="#contact" class="btn-hire">Hire Me <span aria-hidden="true">&rarr;</span></a>
     </div>
@@ -149,7 +150,6 @@
                 </div>
               </div>
             </div>
-            <svg class="card-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2c1.5 11 9 19 22 22-13 3-20.5 11-22 22-1.5-11-9-19-22-22C15 21 22.5 13 24 2z"/></svg>
           </div>
         </div>
       </div>
@@ -205,12 +205,13 @@
     </section>
 
     <!-- 3. ARCHITECTURE PIPELINES -->
-    <section class="section">
+    <section class="section pipeline-section">
       <div class="container stack-gap">
         <!-- Pipeline 1: Agentic RAG Pipeline -->
         <div class="glass-card pipeline-card">
           <div class="pipeline-info">
-            <h3>Agentic RAG Pipeline</h3>
+            <span class="arch-pill"><svg class="arch-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.8 6.2 4.3 9.7 10.5 10.5-6.2.8-9.7 4.3-10.5 10.5-.8-6.2-4.3-9.7-10.5-10.5C7.7 11.2 11.2 7.7 12 1.5z"/></svg>SYSTEM ARCHITECTURE</span>
+            <h3><span class="title-accent">Agentic RAG</span> Pipeline</h3>
             <p class="pipeline-sub">Enterprise documents to intelligent answers.</p>
             <ul class="check-list">
               <li>LlamaIndex + Vector Search</li>
@@ -219,27 +220,43 @@
               <li>OpenAI, Azure, AWS</li>
             </ul>
           </div>
+
           <div class="pipeline-diagram">
-            <div class="rag-flow">
-              <div class="rag-col">
-                <div class="glass-node">Enterprise Docs</div>
-                <div class="glass-node">LlamaIndex</div>
-                <div class="glass-node">Embeddings</div>
-                <div class="glass-node">BM25 + Vector</div>
+            <div class="rag-diagram" role="group" aria-label="Agentic RAG pipeline diagram">
+              <!-- Connector lines and arrows -->
+              <svg class="rag-lines" viewBox="0 0 1349 467" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ragTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/><stop offset="1" stop-color="#5aa0ff"/></linearGradient>
+                  <linearGradient id="ragBottom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#5aa0ff"/></linearGradient>
+                  <linearGradient id="ragOutTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+                  <linearGradient id="ragOutBottom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6" stop-opacity="0.6"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+                </defs>
+                <!-- vertical links inside the left column -->
+                <path class="ln ln-blue" d="M166 72V100M166 170V199M166 270V298"/>
+                <!-- left bracket merging into MCP Tools -->
+                <path class="ln" stroke="url(#ragTop)" d="M332 36H386Q410 36 410 60V96Q410 108 422 108H466"/>
+                <path class="ln" stroke="url(#ragBottom)" d="M332 334H386Q410 334 410 310V120Q410 108 422 108"/>
+                <polyline class="ln ln-blue" points="458,97 470,108 458,119"/>
+                <!-- MCP Tools down to Reranking -->
+                <path class="ln ln-violet" d="M674 152V204"/>
+                <polyline class="ln ln-violet" points="663,193 674,205 685,193"/>
+                <!-- right bracket merging into LLM Answer -->
+                <path class="ln" stroke="url(#ragOutTop)" d="M862 108H912Q940 108 940 136V156Q940 184 968 184H1010"/>
+                <path class="ln" stroke="url(#ragOutBottom)" d="M862 256H912Q940 256 940 228V212Q940 184 968 184"/>
+                <polyline class="ln ln-cyan" points="999,173 1011,184 999,195"/>
+              </svg>
+              <div class="rag-box rag-b1">Enterprise Docs</div>
+              <div class="rag-box rag-b2">LlamaIndex</div>
+              <div class="rag-box rag-b3">Embeddings</div>
+              <div class="rag-box rag-b4">BM25 + Vector</div>
+              <div class="rag-box rag-mcp">MCP Tools</div>
+              <div class="rag-box rag-rerank">Reranking &amp; LangGraph</div>
+              <div class="rag-box rag-answer">LLM Answer</div>
+              <div class="rag-box rag-footer">
+                <span class="dots dots-left" aria-hidden="true"><i class="dot-pill"></i><i></i><i></i></span>
+                <span class="rag-footer-text">Vector DB: ChromaDB, FAISS, Pinecone <b>|</b> FastAPI + Streamlit, Docker</span>
+                <span class="dots dots-right" aria-hidden="true"><i></i><i></i><i class="dot-pill"></i></span>
               </div>
-              <div class="flow-connector" aria-hidden="true">&rarr;</div>
-              <div class="rag-center-col">
-                <div class="glass-node node-accent-top">MCP Tools</div>
-                <div class="flow-connector-vert" aria-hidden="true">&darr;</div>
-                <div class="glass-node node-highlight">Reranking &amp; LangGraph</div>
-              </div>
-              <div class="flow-connector" aria-hidden="true">&rarr;</div>
-              <div class="rag-output-col">
-                <div class="glass-node node-glow">LLM Answer</div>
-              </div>
-            </div>
-            <div class="glass-node diagram-footer">
-              Vector DB: ChromaDB, FAISS, Pinecone &nbsp;|&nbsp; FastAPI + Streamlit, Docker
             </div>
           </div>
         </div>
@@ -247,7 +264,8 @@
         <!-- Pipeline 2: MLOps & Deployment -->
         <div class="glass-card pipeline-card">
           <div class="pipeline-info">
-            <h3>MLOps &amp; Deployment</h3>
+            <span class="arch-pill"><svg class="arch-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.8 6.2 4.3 9.7 10.5 10.5-6.2.8-9.7 4.3-10.5 10.5-.8-6.2-4.3-9.7-10.5-10.5C7.7 11.2 11.2 7.7 12 1.5z"/></svg>PRODUCTION MLOPS</span>
+            <h3><span class="title-accent">MLOps</span> &amp; Deployment</h3>
             <p class="pipeline-sub">Scalable ML systems in production.</p>
             <ul class="check-list">
               <li>Dockerized Services</li>
@@ -255,19 +273,20 @@
               <li>AWS / Azure / OCI</li>
             </ul>
           </div>
+
           <div class="pipeline-diagram">
             <div class="mlops-row">
-              <div class="glass-node"><strong>Clients</strong><span>(Web, Streamlit)</span></div>
-              <div class="glass-node"><strong>API Layer</strong><span>(FastAPI / Django)</span></div>
-              <div class="glass-node"><strong>Services</strong><span>(ML, RAG, E-KYC)</span></div>
-              <div class="glass-node"><strong>Data Layer</strong><span>(PostgreSQL, MongoDB)</span></div>
+              <div class="glass-node mlops-node" style="--glow:#22d3ee"><strong>Clients</strong><span>(Web, Streamlit)</span></div>
+              <div class="glass-node mlops-node" style="--glow:#38a0ff"><strong>API Layer</strong><span>(FastAPI / Django)</span></div>
+              <div class="glass-node mlops-node" style="--glow:#6f7bff"><strong>Services</strong><span>(ML, RAG, E-KYC)</span></div>
+              <div class="glass-node mlops-node" style="--glow:#a855f7"><strong>Data Layer</strong><span>(PostgreSQL, MongoDB)</span></div>
             </div>
-            <div class="glass-node diagram-band">Infrastructure</div>
+            <div class="infra-band">Infrastructure &amp; Orchestration</div>
             <div class="mlops-row">
-              <div class="glass-node">AWS SageMaker</div>
-              <div class="glass-node">AWS Bedrock</div>
-              <div class="glass-node">Azure OpenAI</div>
-              <div class="glass-node">Docker</div>
+              <div class="glass-node mlops-node mlops-small" style="--glow:#f59e0b">AWS SageMaker</div>
+              <div class="glass-node mlops-node mlops-small" style="--glow:#f59e0b">AWS Bedrock</div>
+              <div class="glass-node mlops-node mlops-small" style="--glow:#8b6cff">Azure OpenAI</div>
+              <div class="glass-node mlops-node mlops-small" style="--glow:#22d3ee">Docker</div>
             </div>
           </div>
         </div>
@@ -275,7 +294,8 @@
         <!-- Pipeline 3: Full-Stack Deployment -->
         <div class="glass-card pipeline-card">
           <div class="pipeline-info">
-            <h3>Full-Stack Deployment</h3>
+            <span class="arch-pill"><svg class="arch-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.8 6.2 4.3 9.7 10.5 10.5-6.2.8-9.7 4.3-10.5 10.5-.8-6.2-4.3-9.7-10.5-10.5C7.7 11.2 11.2 7.7 12 1.5z"/></svg>DEPLOYMENT WORKFLOW</span>
+            <h3><span class="title-accent">Full-Stack</span> Deployment</h3>
             <p class="pipeline-sub">Scalable ML systems in production.</p>
             <ul class="check-list">
               <li>Build ML / LLM Models</li>
@@ -313,7 +333,8 @@
         <!-- Pipeline 4: Full-Stack AI Apps -->
         <div class="glass-card pipeline-card">
           <div class="pipeline-info">
-            <h3>Full-Stack AI Apps</h3>
+            <span class="arch-pill"><svg class="arch-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.8 6.2 4.3 9.7 10.5 10.5-6.2.8-9.7 4.3-10.5 10.5-.8-6.2-4.3-9.7-10.5-10.5C7.7 11.2 11.2 7.7 12 1.5z"/></svg>APPLICATION STACK</span>
+            <h3><span class="title-accent">Full-Stack</span> AI Apps</h3>
             <p class="pipeline-sub">From modern code to a usable product.</p>
             <ul class="check-list">
               <li>Build ML / LLM Models</li>
