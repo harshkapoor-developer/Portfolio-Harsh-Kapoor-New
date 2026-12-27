@@ -3266,3 +3266,77 @@ a {
     gap: 2.2rem;
   }
 }
+
+/* =====================================================
+   ACCESSIBILITY AND DEVICE POLISH
+   ===================================================== */
+
+/* Skip link: only visible when it gets keyboard focus */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 300;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #000000;
+  background: #ffffff;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Clear focus ring for keyboard users on every link and button */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.nav-links a:focus-visible {
+  border-radius: 6px;
+}
+
+.btn-primary:focus-visible,
+.btn-glass:focus-visible,
+.btn-hire:focus-visible {
+  border-radius: 999px;
+}
+
+/* Keep fixed bars clear of phone notches and home indicators */
+.glass-nav {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.sound-toggle {
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 760px) {
+  .sound-toggle {
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+  }
+  .scroll-hint {
+    bottom: calc(3.6rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* People who ask for less motion: no smooth scrolling, no looping animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wave i {
+    animation: none;
+  }
+  .nav-links a,
+  .nav-links a::after,
+  .btn-primary,
+  .btn-glass,
+  .btn-hire {
+    transition: none;
+  }
+}

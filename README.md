@@ -54,3 +54,9 @@ All motion effects respect `prefers-reduced-motion`, and hover effects only run 
 - **Architecture cards** — charcoal cards with a cyan glow on the top-left and violet on the bottom-right. Each has a label pill, a title with a gradient first word, and a check list. The Agentic RAG diagram is drawn on a fixed-ratio canvas with real connector lines and arrows (`.rag-diagram`), and stacks into a simple column on phones. The MLOps diagram has glowing boxes and an "Infrastructure & Orchestration" band with a network pattern.
 
 The background (black page behind the frame animation) is the original and is left untouched. Only the floating cards, text and foreground elements are styled.
+
+## Accessibility and device polish
+- A "Skip to content" link appears on the first Tab press.
+- Every link and button shows a cyan focus ring for keyboard users.
+- With "reduce motion" turned on, smooth scrolling, the waveform and button transitions are switched off (the hero glitch and card tilt already were).
+- On phones with a notch or home indicator, the nav and the Sound button stay clear of them (`viewport-fit=cover` plus safe-area padding).
