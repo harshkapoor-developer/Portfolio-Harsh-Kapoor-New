@@ -19,10 +19,9 @@ Scroll-driven 240-keyframe portrait animation with frosted glassmorphism portfol
 - `index.html` — Portfolio structure and all glassmorphism sections
 - `style.css` — Fixed canvas stage, glassmorphism cards, and responsive layout
 - `script.js` — Frame preloading/decoding, scroll progress tracking, exponential damping, and `smootherstep` blending
-- `effects.js` — Extra UI effects (scramble text, hero glitch, card tilt, scroll hint, 3D CV card, sound toggle)
+- `effects.js` — Extra UI effects (scramble text, hero glitch, card tilt, scroll hint, 3D CV card)
 - `server.js` — Zero-dependency Node.js static file server
-- `assets/` — Put your CV here as `Harsh-Kapoor-CV.pdf` (used by the Download CV button)
-- `images/` — 300 source JPEG frames (`ezgif-frame-001.jpg` to `ezgif-frame-300.jpg`)
+- `images/` — 240 JPEG frames (numbers 001–300, skipping those `script.js` does not use)
 - `package.json` — Project metadata and `start` script
 - `.vscode/` — VS Code launch and task configurations
 
@@ -32,10 +31,9 @@ Scroll-driven 240-keyframe portrait animation with frosted glassmorphism portfol
 - **3D tilt** — "What I Build" and project cards tilt toward the mouse (mouse devices only).
 - **Scroll hint** — "Scroll to explore" fades out after the first scroll.
 - **Alternating side panels** — Education, Experience, Certifications and the CV section sit on alternating sides (`side-panel`, `side-left`, `side-right` classes) so the portrait stays visible. They go full width under 760px.
-- **3D CV card** — drag to spin, or press Flip. The Download CV button links to `assets/Harsh-Kapoor-CV.pdf`.
+- **3D CV card** — drag to spin, or press Flip. The Download CV button links to the CV on Google Drive.
 - **Outline footer link** — large outline email that fills and glows on hover.
 - **Real-progress loader** — shows how many frames have actually loaded and closes once 40 are ready (or after 8 s). `script.js` sends a `frameprogress` event; the hero scramble and glitch start after the loader closes.
-- **Sound toggle** — bottom-right button, off by default. Plays soft hover ticks, click sounds and a flip sound when on.
 
 All motion effects respect `prefers-reduced-motion`, and hover effects only run on devices with a mouse.
 
@@ -67,7 +65,7 @@ The background (black page behind the frame animation) is the original and is le
 - A "Skip to content" link appears on the first Tab press.
 - Every link and button shows a cyan focus ring for keyboard users.
 - With "reduce motion" turned on, smooth scrolling, the waveform and button transitions are switched off (the hero glitch and card tilt already were).
-- On phones with a notch or home indicator, the nav and the Sound button stay clear of them (`viewport-fit=cover` plus safe-area padding).
+- On phones with a notch or home indicator, the nav stays clear of them (`viewport-fit=cover` plus safe-area padding).
 
 ## Housekeeping
 Rules left over from earlier versions of the Education, Experience, Projects and footer sections were removed from `style.css` (65 rules, about 7 KB). Each removed rule used a class that no longer appears in `index.html` or the scripts. Before and after, the computed style of all 1,592 elements and pseudo-elements was identical at 1440px and 390px wide.

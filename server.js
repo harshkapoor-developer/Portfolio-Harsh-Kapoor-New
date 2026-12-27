@@ -20,7 +20,14 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
   const cleanUrl = (req.url || "/").split("?")[0];
-  const relPath = cleanUrl === "/" ? "index.html" : decodeURIComponent(cleanUrl).replace(/^\/+/, "");
+  let relPath;
+  try {
+    relPath = cleanUrl === "/" ? "index.html" : decodeURIComponent(cleanUrl).replace(/^\/+/, "");
+  } catch {
+    res.writeHead(400);
+    res.end("Bad Request");
+    return;
+  }
   const filePath = path.resolve(ROOT, relPath);
 
   if (!filePath.startsWith(ROOT + path.sep) && filePath !== path.join(ROOT, "index.html")) {

@@ -10,6 +10,7 @@
   <meta property="og:description" content="AI/ML engineer and full-stack developer: agentic RAG, domain LLMs, computer vision and production-ready web apps." />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23060912'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='28' text-anchor='middle' fill='url(%23g)'%3EHK%3C/text%3E%3C/svg%3E" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Harsh Kapoor","jobTitle":"AI/ML Engineer and Full-Stack Developer","email":"mailto:harshkapoor8461@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bhopal","addressCountry":"IN"},"sameAs":["https://github.com/harshkapoor-developer","https://linkedin.com/in/harshkapoor-aiml"]}</script>
   <title>Harsh Kapoor — AI/ML &amp; Full-Stack Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,8 +37,6 @@
   <!-- Scroll hint (fades out after the first scroll) -->
   <div class="scroll-hint" id="scroll-hint" aria-hidden="true">Scroll to explore</div>
 
-  <!-- Sound toggle (off by default) -->
-  <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false">Sound: off</button>
 
   <!-- Glassmorphism Navigation Bar -->
   <!-- Nav look: this class gives the plain gradient HK mark. Remove "nav-style-plain" to get the boxed HK mark version. -->
@@ -47,7 +46,8 @@
         <span class="brand-monogram">HK</span>
         <span class="brand-name">HARSH KAPOOR</span>
       </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary Navigation">
         <a href="#home" data-text="Home">Home</a>
         <a href="#about" data-text="About">About</a>
         <a href="#expertise" data-text="Expertise">Expertise</a>
@@ -354,6 +354,7 @@
           <div class="pipeline-info">
             <span class="arch-pill arch-pill-grad"><svg class="arch-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.8 6.2 4.3 9.7 10.5 10.5-6.2.8-9.7 4.3-10.5 10.5-.8-6.2-4.3-9.7-10.5-10.5C7.7 11.2 11.2 7.7 12 1.5z"/></svg><span class="grad-label">ENTERPRISE DEPLOYMENT</span></span>
             <h3>Full-Stack Deployment</h3>
+            <p class="dash-note">Dashboard values are illustrative.</p>
             <p class="pipeline-sub">Scalable ML systems in production.</p>
             <ul class="check-list">
               <li>Build ML / LLM Models</li>
@@ -428,6 +429,7 @@
           <div class="pipeline-info">
             <span class="arch-pill arch-pill-grad"><svg class="arch-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.8 6.2 4.3 9.7 10.5 10.5-6.2.8-9.7 4.3-10.5 10.5-.8-6.2-4.3-9.7-10.5-10.5C7.7 11.2 11.2 7.7 12 1.5z"/></svg><span class="grad-label">FULL-STACK LIFECYCLE</span></span>
             <h3>Full-Stack AI Apps</h3>
+            <p class="dash-note">Dashboard values are illustrative.</p>
             <p class="pipeline-sub">From modern code to a usable product.</p>
             <ul class="check-list">
               <li>Build ML / LLM Models</li>
@@ -526,7 +528,7 @@
             <div class="edu-head">
               <div class="build-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.8 2.7 3 6 3s6-1.2 6-3v-5.5"/></svg></div>
               <div>
-                <h3>Diploma &ndash; Computer Science Engineering</h3>
+                <h3>Diploma<small>(Computer Science &amp; Engineering)</small></h3>
                 <p class="edu-inst">Government Polytechnic College, Bareli</p>
               </div>
             </div>
@@ -540,7 +542,7 @@
                 <p class="edu-inst">Maria Vidhya Sadan</p>
               </div>
             </div>
-            <div class="tag-row"><span>2022</span><span class="edu-score">86.8%</span></div>
+            <div class="tag-row"><span>2022</span><span class="edu-score">CGPA: 8.6 / 10</span></div>
           </article>
           <article class="glass-card build-card edu-new build-teal">
             <div class="edu-head">
@@ -550,7 +552,7 @@
                 <p class="edu-inst">Maria Vidhya Sadan, Bareli (CBSE)</p>
               </div>
             </div>
-            <div class="tag-row"><span>July 2020</span><span class="edu-score">CGPA: 6.4</span></div>
+            <div class="tag-row"><span>July 2020</span><span class="edu-score">CGPA: 6.4 / 10</span></div>
           </article>
         </div>
       </div>
@@ -649,7 +651,7 @@
             <p>Agentic RAG assistant with LlamaIndex, LangGraph and hybrid search.</p>
             <div class="build-foot">
               <div class="tag-row"><span>LangChain</span><span>FastAPI</span><span>Docker</span></div>
-              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+              <a class="card-arrow" href="https://github.com/harshkapoor-developer" target="_blank" rel="noopener noreferrer" aria-label="Enterprise Knowledge Copilot: view my GitHub profile">&rarr;</a>
             </div>
           </article>
           <article class="glass-card build-card proj-card proj-purple">
@@ -667,7 +669,7 @@
             <p>LoRA fine-tuning &amp; automated evaluation.</p>
             <div class="build-foot">
               <div class="tag-row"><span>PyTorch</span><span>MLflow</span><span>Hugging Face</span></div>
-              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+              <a class="card-arrow" href="https://github.com/harshkapoor-developer" target="_blank" rel="noopener noreferrer" aria-label="Domain LLM Fine-Tuning Pipeline: view my GitHub profile">&rarr;</a>
             </div>
           </article>
           <article class="glass-card build-card proj-card proj-teal">
@@ -692,7 +694,7 @@
             <p>E-KYC, face matching &amp; fraud analytics.</p>
             <div class="build-foot">
               <div class="tag-row"><span>OpenCV</span><span>XGBoost</span><span>Django</span></div>
-              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+              <a class="card-arrow" href="https://github.com/harshkapoor-developer" target="_blank" rel="noopener noreferrer" aria-label="Identity Verification and Fraud Detection: view my GitHub profile">&rarr;</a>
             </div>
           </article>
         </div>
@@ -766,10 +768,10 @@
         </div>
 
         <!-- Continuous left-to-right scrolling marquee of every technical skill -->
-        <div class="skills-marquee" aria-hidden="true">
+        <div class="skills-marquee" role="group" aria-label="All technical skills">
           <div class="marquee-track">
             <span>Python</span><span>JavaScript</span><span>SQL</span><span>React</span><span>Django</span><span>DRF</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span><span>AWS</span><span>Git</span><span>GitHub</span><span>GitHub Actions</span><span>JWT</span><span>Pandas</span><span>NumPy</span><span>Excel</span><span>Scikit-learn</span><span>XGBoost</span><span>PyTorch</span><span>TensorFlow</span><span>MLflow</span><span>LangChain</span><span>LlamaIndex</span><span>RAG</span><span>OpenAI</span><span>Salesforce</span><span>Apex</span><span>LWC</span><span>Machine Learning</span><span>EDA</span><span>AI Agents</span>
-            <span>Python</span><span>JavaScript</span><span>SQL</span><span>React</span><span>Django</span><span>DRF</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span><span>AWS</span><span>Git</span><span>GitHub</span><span>GitHub Actions</span><span>JWT</span><span>Pandas</span><span>NumPy</span><span>Excel</span><span>Scikit-learn</span><span>XGBoost</span><span>PyTorch</span><span>TensorFlow</span><span>MLflow</span><span>LangChain</span><span>LlamaIndex</span><span>RAG</span><span>OpenAI</span><span>Salesforce</span><span>Apex</span><span>LWC</span><span>Machine Learning</span><span>EDA</span><span>AI Agents</span>
+            <span aria-hidden="true">Python</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">SQL</span><span aria-hidden="true">React</span><span aria-hidden="true">Django</span><span aria-hidden="true">DRF</span><span aria-hidden="true">FastAPI</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">Docker</span><span aria-hidden="true">AWS</span><span aria-hidden="true">Git</span><span aria-hidden="true">GitHub</span><span aria-hidden="true">GitHub Actions</span><span aria-hidden="true">JWT</span><span aria-hidden="true">Pandas</span><span aria-hidden="true">NumPy</span><span aria-hidden="true">Excel</span><span aria-hidden="true">Scikit-learn</span><span aria-hidden="true">XGBoost</span><span aria-hidden="true">PyTorch</span><span aria-hidden="true">TensorFlow</span><span aria-hidden="true">MLflow</span><span aria-hidden="true">LangChain</span><span aria-hidden="true">LlamaIndex</span><span aria-hidden="true">RAG</span><span aria-hidden="true">OpenAI</span><span aria-hidden="true">Salesforce</span><span aria-hidden="true">Apex</span><span aria-hidden="true">LWC</span><span aria-hidden="true">Machine Learning</span><span aria-hidden="true">EDA</span><span aria-hidden="true">AI Agents</span>
           </div>
         </div>
 
@@ -787,8 +789,8 @@
               <svg class="cert-highlight-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.6L7 21l5-2.6 5 2.6-1.6-7.4"/></svg>
               <span class="cert-highlight-num">40+</span>
               <span class="cert-highlight-label">Certifications Completed</span>
+              <a class="cert-view" href="https://drive.google.com/drive/folders/1VZe2ULk3_0zMtOsabxeieQeEWWRetXFO?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View certificates on Google Drive">View</a>
             </div>
-            <p class="cert-note">(With Date/Completion)</p>
             <div class="cert-chips">
               <span><svg class="aw-violet" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.6L7 21l5-2.6 5 2.6-1.6-7.4"/></svg>AWS Cloud</span>
               <span><svg class="aw-blue" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.6L7 21l5-2.6 5 2.6-1.6-7.4"/></svg>Cisco Networking</span>
@@ -848,9 +850,9 @@
             <h3>Additional Interests</h3>
             <ul class="check-list">
               <li>Open to relocate anywhere in India</li>
-              <li>Apply &amp; Interview for AI/ML, Raisina Dialogue, ORF</li>
+              <li>Geopolitics and policy forums (Raisina Dialogue, ORF)</li>
               <li>Defense AI Projects (Interested in: ATC, Drones, Agentic Cybersecurity, POC IAM)</li>
-              <li>Fellowships: IVFP Thailand 2026, JNMF (Exploring)</li>
+              <li>Fellowships: IVFP Thailand 2026, JNMF (exploring)</li>
             </ul>
           </article>
         </div>
@@ -903,8 +905,8 @@
           </div>
 
           <div class="cv-actions">
-            <!-- Add your CV file at assets/Harsh-Kapoor-CV.pdf -->
-            <a href="assets/Harsh-Kapoor-CV.pdf" class="btn-primary" download>Download CV <span aria-hidden="true">&darr;</span></a>
+            <!-- CV is hosted on Google Drive. Sharing must be "Anyone with the link". -->
+            <a href="https://drive.google.com/uc?export=download&amp;id=1VOAysQ6V2xnCdtSem4Q1QGnkmXh1di-F" class="btn-primary" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">&darr;</span></a>
             <button type="button" class="btn-glass" id="cv-flip">Flip card</button>
           </div>
         </div>

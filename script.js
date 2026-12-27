@@ -162,11 +162,25 @@
     function reportProgress() {
       settledCount++;
       window.dispatchEvent(new CustomEvent("frameprogress", {
-        detail: { done: settledCount, total: FRAME_COUNT }
+        detail: { done: settledCount, total: order.length }
       }));
     }
 
-    for (let i = 0; i < FRAME_COUNT; i++) {
+    // Coarse pass first (every 8th, then 4th, 2nd, rest) so scrolling works early.
+    // With data saver on, only every 4th frame is downloaded.
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const order = [];
+    const queued = new Set();
+    (saveData ? [8, 4] : [8, 4, 2, 1]).forEach((step) => {
+      for (let i = 0; i < FRAME_COUNT; i += step) {
+        if (!queued.has(i)) {
+          queued.add(i);
+          order.push(i);
+        }
+      }
+    });
+
+    order.forEach((i) => {
       const img = new Image();
       img.decoding = "async";
       frames[i] = img;
@@ -191,7 +205,7 @@
       img.onerror = reportProgress;
 
       img.src = frameSrc(i);
-    }
+    });
   }
 
   function tick(now) {
