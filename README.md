@@ -68,3 +68,6 @@ The background (black page behind the frame animation) is the original and is le
 - Every link and button shows a cyan focus ring for keyboard users.
 - With "reduce motion" turned on, smooth scrolling, the waveform and button transitions are switched off (the hero glitch and card tilt already were).
 - On phones with a notch or home indicator, the nav and the Sound button stay clear of them (`viewport-fit=cover` plus safe-area padding).
+
+## Housekeeping
+Rules left over from earlier versions of the Education, Experience, Projects and footer sections were removed from `style.css` (65 rules, about 7 KB). Each removed rule used a class that no longer appears in `index.html` or the scripts. Before and after, the computed style of all 1,592 elements and pseudo-elements was identical at 1440px and 390px wide.
