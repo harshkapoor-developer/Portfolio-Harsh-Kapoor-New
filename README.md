@@ -55,6 +55,11 @@ All motion effects respect `prefers-reduced-motion`, and hover effects only run 
 
 The background (black page behind the frame animation) is the original and is left untouched. Only the floating cards, text and foreground elements are styled.
 
+- **Highlights & Interests** — a "PROFESSIONAL OVERVIEW" pill and heading, then three open columns (Key Highlights, Career Interest, Additional Interests). Each has a thick glowing bar on the left (cyan, violet, teal), a numbered badge, a line icon, a small label, a title and a check list. The text is in `index.html` inside `.hl-col` blocks.
+
+- **Contact and footer** — a "LET'S COLLABORATE" pill, a large headline, a row with "Available for Select Roles & AI Consulting", the "Get in Touch" button and "Bhopal, India • Open to Relocate", with network drawings on each side (inline SVG, hidden on phones). The footer has three link pills (LinkedIn, GitHub, email) and a bottom line with the copyright and "Designed for the Future".
+- **Two nav looks** — the nav has two versions that are one word apart. `<header class="glass-nav nav-style-plain">` gives the plain gradient HK mark with a dot on the underline. Remove `nav-style-plain` to get the boxed HK mark with a diamond.
+
 ## Accessibility and device polish
 - A "Skip to content" link appears on the first Tab press.
 - Every link and button shows a cyan focus ring for keyboard users.
