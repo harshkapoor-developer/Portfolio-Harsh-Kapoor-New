@@ -1048,3 +1048,261 @@ a {
     width: 100%;
   }
 }
+
+/* =====================================================
+   EXTRA EFFECTS (effects.js)
+   ===================================================== */
+
+/* ---------- Gradient section headings ---------- */
+.section-heading h2 {
+  background: linear-gradient(90deg, #f8fafc 0%, #bae6fd 55%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Glitch on the hero title ---------- */
+.hero-title {
+  transform-origin: left center;
+}
+
+.hero-title.glitch {
+  animation: glitch 0.45s steps(3) 2;
+}
+
+@keyframes glitch {
+  0%   { transform: translateX(-4px); filter: hue-rotate(90deg); }
+  33%  { transform: translateX(5px) skewX(6deg); filter: hue-rotate(-70deg) saturate(2); }
+  66%  { transform: translateX(-3px) skewX(-5deg); filter: hue-rotate(160deg); }
+  100% { transform: none; filter: none; }
+}
+
+/* ---------- 3D tilt cards ---------- */
+.glass-card.tilt {
+  transition: transform 0.12s ease-out, border-color 0.25s ease, background-color 0.25s ease;
+  will-change: transform;
+}
+
+/* ---------- Scroll hint ---------- */
+.scroll-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  background: rgba(10, 14, 28, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(116, 178, 255, 0.2);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.scroll-hint.hide {
+  opacity: 0;
+}
+
+/* ---------- Sound toggle ---------- */
+.sound-toggle {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  color: var(--text-main);
+  background: rgba(10, 14, 28, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(116, 178, 255, 0.3);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.sound-toggle:hover,
+.sound-toggle:focus-visible {
+  border-color: var(--cyan);
+  outline: none;
+}
+
+.sound-toggle[aria-pressed="true"] {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+/* ---------- Alternating side panels ---------- */
+/* Keeps content on one side so the portrait stays visible on the other */
+.side-panel > * {
+  width: 100%;
+  max-width: 500px;
+}
+
+.side-left > * {
+  margin-right: auto;
+}
+
+.side-right > * {
+  margin-left: auto;
+}
+
+.side-panel .grid-2 {
+  grid-template-columns: 1fr;
+}
+
+.side-panel .exp-card {
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+/* ---------- 3D CV card ---------- */
+.cv-panel {
+  text-align: center;
+}
+
+.cv-hint {
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+}
+
+.cv-scene {
+  perspective: 1100px;
+  width: min(380px, 86vw);
+  height: 238px;
+  margin: 0 auto;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.cv-scene:active {
+  cursor: grabbing;
+}
+
+.cv-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.cv-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.4rem;
+  text-align: left;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: linear-gradient(135deg, #07202e, #140a2b);
+  box-shadow: 0 0 46px rgba(56, 189, 248, 0.22);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cv-back {
+  transform: rotateY(180deg);
+}
+
+.cv-name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.cv-role {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.cv-glance {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.cv-lines p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+}
+
+.cv-actions .btn-glass {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Outline footer link ---------- */
+.footer-wordmark {
+  display: block;
+  margin-top: 2.5rem;
+  text-align: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.1rem, 4.2vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(125, 190, 255, 0.7);
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.footer-wordmark:hover,
+.footer-wordmark:focus-visible {
+  color: var(--cyan);
+  text-shadow: 0 0 30px rgba(56, 189, 248, 0.55);
+  outline: none;
+}
+
+.footer-wordmark + .glass-footer {
+  margin-top: 1.5rem;
+}
+
+.footer-copy {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+/* ---------- Effects: responsive ---------- */
+@media (max-width: 760px) {
+  .side-panel > * {
+    max-width: none;
+  }
+  .scroll-hint {
+    bottom: 3.6rem;
+  }
+  .sound-toggle {
+    right: 0.8rem;
+    bottom: 0.9rem;
+  }
+}
+
+/* ---------- Effects: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title.glitch {
+    animation: none;
+  }
+  .glass-card.tilt {
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+}

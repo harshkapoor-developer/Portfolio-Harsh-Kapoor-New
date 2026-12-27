@@ -15,6 +15,12 @@
     <canvas id="frame-canvas"></canvas>
   </div>
 
+  <!-- Scroll hint (fades out after the first scroll) -->
+  <div class="scroll-hint" id="scroll-hint" aria-hidden="true">Scroll to explore</div>
+
+  <!-- Sound toggle (off by default) -->
+  <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false">Sound: off</button>
+
   <!-- Glassmorphism Navigation Bar -->
   <header class="glass-nav">
     <div class="nav-inner">
@@ -41,7 +47,7 @@
       <div class="container hero-grid">
         <div class="hero-left">
           <div class="eyebrow-pill">AI/ML ENGINEER &bull; GENAI DEVELOPER &bull; FULL-STACK</div>
-          <h1 class="hero-title">
+          <h1 class="hero-title" id="hero-title">
             Building<br />
             <span class="gradient-text">Intelligent AI</span><br />
             for the Real World.
@@ -60,7 +66,7 @@
 
           <div class="hero-actions">
             <a href="#projects" class="btn-primary">View Projects <span aria-hidden="true">&rarr;</span></a>
-            <a href="#contact" class="btn-glass">Download CV <span aria-hidden="true">&darr;</span></a>
+            <a href="#cv" class="btn-glass">Download CV <span aria-hidden="true">&darr;</span></a>
           </div>
 
           <div class="hero-stats">
@@ -319,7 +325,7 @@
 
     <!-- 4. EDUCATION -->
     <section id="about" class="section">
-      <div class="container">
+      <div class="container side-panel side-left">
         <div class="section-heading">
           <span class="heading-line"></span>
           <h2>Education</h2>
@@ -364,7 +370,7 @@
 
     <!-- 5. WORK EXPERIENCE & INTERNSHIPS -->
     <section id="experience" class="section">
-      <div class="container">
+      <div class="container side-panel side-right">
         <div class="section-heading">
           <span class="heading-line"></span>
           <h2>Work Experience &amp; Internships</h2>
@@ -529,7 +535,7 @@
 
     <!-- 8. CERTIFICATIONS & ACTIVITIES -->
     <section class="section">
-      <div class="container">
+      <div class="container side-panel side-left">
         <div class="grid-2">
           <article class="glass-card info-panel">
             <h3>Certifications</h3>
@@ -593,6 +599,54 @@
       </div>
     </section>
 
+    <!-- 9b. CV CARD (drag to spin, flip button, download) -->
+    <section id="cv" class="section cv-section">
+      <div class="container side-panel side-right">
+        <div class="cv-panel">
+          <div class="section-heading">
+            <span class="heading-line"></span>
+            <h2>My CV</h2>
+            <span class="heading-line"></span>
+          </div>
+
+          <p class="cv-hint">Drag the card to spin it, or use the flip button.</p>
+
+          <div class="cv-scene" id="cv-scene" role="img" aria-label="Summary card for Harsh Kapoor. Drag to spin it.">
+            <div class="cv-card" id="cv-card">
+              <!-- Front face -->
+              <div class="cv-face cv-front">
+                <div>
+                  <div class="cv-name">Harsh Kapoor</div>
+                  <div class="cv-role">AI/ML Engineer &bull; GenAI &bull; Full-Stack</div>
+                </div>
+                <div class="cv-lines">
+                  <p>harshkapoor8461@gmail.com</p>
+                  <p>Bhopal, Madhya Pradesh</p>
+                </div>
+              </div>
+              <!-- Back face -->
+              <div class="cv-face cv-back">
+                <div>
+                  <div class="cv-role">At a glance</div>
+                  <p class="cv-glance">B.Tech (AI &amp; ML), LNCT Bhopal<br />3 internships: Vayuron, SmartBridge, Acmegrade<br />Agentic RAG, LLM fine-tuning, computer vision</p>
+                </div>
+                <div class="cv-lines">
+                  <p>github.com/harshkapoor-developer</p>
+                  <p>linkedin.com/in/harshkapoor-aiml</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-actions">
+            <!-- Add your CV file at assets/Harsh-Kapoor-CV.pdf -->
+            <a href="assets/Harsh-Kapoor-CV.pdf" class="btn-primary" download>Download CV <span aria-hidden="true">&darr;</span></a>
+            <button type="button" class="btn-glass" id="cv-flip">Flip card</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 10. CTA & FOOTER -->
     <section id="contact" class="section cta-section">
       <div class="container">
@@ -609,15 +663,20 @@
           </a>
         </div>
 
+        <!-- Large outline email link -->
+        <a href="mailto:harshkapoor8461@gmail.com" class="footer-wordmark">harshkapoor8461@gmail.com</a>
+
         <footer class="glass-footer">
           <a href="https://linkedin.com/in/harshkapoor-aiml" target="_blank" rel="noopener noreferrer">linkedin.com/in/harshkapoor-aiml</a>
           <a href="https://github.com/harshkapoor-developer" target="_blank" rel="noopener noreferrer">github.com/harshkapoor-developer</a>
           <a href="mailto:harshkapoor8461@gmail.com">harshkapoor8461@gmail.com</a>
         </footer>
+        <p class="footer-copy">&copy; 2026 Harsh Kapoor &bull; AI/ML &amp; Full-Stack</p>
       </div>
     </section>
   </main>
 
   <script src="script.js"></script>
+  <script src="effects.js"></script>
 </body>
 </html>

@@ -19,7 +19,21 @@ Scroll-driven 240-keyframe portrait animation with frosted glassmorphism portfol
 - `index.html` — Portfolio structure and all glassmorphism sections
 - `style.css` — Fixed canvas stage, glassmorphism cards, and responsive layout
 - `script.js` — Frame preloading/decoding, scroll progress tracking, exponential damping, and `smootherstep` blending
+- `effects.js` — Extra UI effects (scramble text, hero glitch, card tilt, scroll hint, 3D CV card, sound toggle)
 - `server.js` — Zero-dependency Node.js static file server
+- `assets/` — Put your CV here as `Harsh-Kapoor-CV.pdf` (used by the Download CV button)
 - `images/` — 300 source JPEG frames (`ezgif-frame-001.jpg` to `ezgif-frame-300.jpg`)
 - `package.json` — Project metadata and `start` script
 - `.vscode/` — VS Code launch and task configurations
+
+## Extra Effects (effects.js)
+- **Scramble text** — section headings and the hero eyebrow decode from random characters when they scroll into view.
+- **Hero glitch** — the hero title glitches once on page load and again on hover.
+- **3D tilt** — "What I Build" and project cards tilt toward the mouse (mouse devices only).
+- **Scroll hint** — "Scroll to explore" fades out after the first scroll.
+- **Alternating side panels** — Education, Experience, Certifications and the CV section sit on alternating sides (`side-panel`, `side-left`, `side-right` classes) so the portrait stays visible. They go full width under 760px.
+- **3D CV card** — drag to spin, or press Flip. The Download CV button links to `assets/Harsh-Kapoor-CV.pdf`.
+- **Outline footer link** — large outline email that fills and glows on hover.
+- **Sound toggle** — bottom-right button, off by default. Plays soft hover ticks, click sounds and a flip sound when on.
+
+All motion effects respect `prefers-reduced-motion`, and hover effects only run on devices with a mouse.
