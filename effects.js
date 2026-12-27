@@ -180,7 +180,7 @@
       });
     }, { threshold: 0.6 });
 
-    document.querySelectorAll(".section-heading h2, .eyebrow-pill").forEach(function (el) {
+    document.querySelectorAll(".section-heading h2, .eyebrow-text").forEach(function (el) {
       scrambleObserver.observe(el);
     });
   }
@@ -244,6 +244,46 @@
 
   window.addEventListener("scroll", updateHint, { passive: true });
   updateHint();
+
+  /* =====================================================
+     5b. ACTIVE NAV LINK (follows the section in view)
+     ===================================================== */
+  var navLinks = document.querySelectorAll(".nav-links a");
+  var navTargets = [];
+  navLinks.forEach(function (link) {
+    var target = document.querySelector(link.getAttribute("href"));
+    if (target) navTargets.push({ link: link, el: target });
+  });
+  var navTicking = false;
+
+  function updateNav() {
+    navTicking = false;
+    var line = window.innerHeight * 0.35;
+    // The section whose top is closest above the line (page order can differ from nav order)
+    var current = navTargets[0];
+    var bestTop = -Infinity;
+    navTargets.forEach(function (t) {
+      var top = t.el.getBoundingClientRect().top;
+      if (top <= line && top > bestTop) {
+        bestTop = top;
+        current = t;
+      }
+    });
+    navTargets.forEach(function (t) {
+      var on = t === current;
+      t.link.classList.toggle("active", on);
+      if (on) t.link.setAttribute("aria-current", "true");
+      else t.link.removeAttribute("aria-current");
+    });
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!navTicking) {
+      navTicking = true;
+      requestAnimationFrame(updateNav);
+    }
+  }, { passive: true });
+  updateNav();
 
   /* =====================================================
      6. 3D CV CARD (drag to spin, flip button)
