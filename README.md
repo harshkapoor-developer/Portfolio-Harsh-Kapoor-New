@@ -34,6 +34,10 @@ Scroll-driven 240-keyframe portrait animation with frosted glassmorphism portfol
 - **Alternating side panels** — Education, Experience, Certifications and the CV section sit on alternating sides (`side-panel`, `side-left`, `side-right` classes) so the portrait stays visible. They go full width under 760px.
 - **3D CV card** — drag to spin, or press Flip. The Download CV button links to `assets/Harsh-Kapoor-CV.pdf`.
 - **Outline footer link** — large outline email that fills and glows on hover.
+- **Real-progress loader** — shows how many frames have actually loaded and closes once 40 are ready (or after 8 s). `script.js` sends a `frameprogress` event; the hero scramble and glitch start after the loader closes.
 - **Sound toggle** — bottom-right button, off by default. Plays soft hover ticks, click sounds and a flip sound when on.
 
 All motion effects respect `prefers-reduced-motion`, and hover effects only run on devices with a mouse.
+
+## Head tags
+`index.html` now has a meta description, theme colour, basic Open Graph tags and an inline "HK" favicon. To get a link preview image, add an `og:image` tag with the full URL of an image once the site is hosted.

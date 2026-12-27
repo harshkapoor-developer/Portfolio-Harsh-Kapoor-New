@@ -15,6 +15,39 @@
   var canHover = window.matchMedia("(hover: hover)").matches;
 
   /* =====================================================
+     0. LOADER (real frame-loading progress)
+     The intro effects (scramble, glitch) start after it closes.
+     ===================================================== */
+  var loader = document.getElementById("loader");
+  var loaderFill = document.getElementById("loader-fill");
+  var loaderText = document.getElementById("loader-text");
+  var introStarted = false;
+  var MIN_FRAMES = 40;    // enough frames to start; the rest keep loading
+  var LOADER_TIMEOUT = 8000; // never block the page longer than this
+
+  function startIntro() {
+    if (introStarted) return;
+    introStarted = true;
+    if (loader) {
+      loader.classList.add("hide");
+      setTimeout(function () { loader.remove(); }, 700);
+    }
+    startScramble();
+    setTimeout(runGlitch, 300);
+  }
+
+  if (loader) {
+    window.addEventListener("frameprogress", function (e) {
+      var d = e.detail;
+      var pct = Math.min(100, Math.round((d.done / Math.min(MIN_FRAMES, d.total)) * 100));
+      loaderFill.style.width = pct + "%";
+      loaderText.textContent = "Loading " + pct + "%";
+      if (d.done >= Math.min(MIN_FRAMES, d.total)) startIntro();
+    });
+    setTimeout(startIntro, LOADER_TIMEOUT);
+  }
+
+  /* =====================================================
      1. SOUND TOGGLE (off by default)
      ===================================================== */
   var soundBtn = document.getElementById("sound-toggle");
@@ -136,7 +169,8 @@
     }, 22);
   }
 
-  if ("IntersectionObserver" in window) {
+  function startScramble() {
+    if (!("IntersectionObserver" in window)) return;
     var scrambleObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -168,7 +202,6 @@
     heroTitle.addEventListener("animationend", function () {
       heroTitle.classList.remove("glitch");
     });
-    setTimeout(runGlitch, 500); // once on page load
   }
 
   /* =====================================================
@@ -191,6 +224,9 @@
       });
     });
   }
+
+  // If there is no loader on the page, start the intro effects now
+  if (!loader) startIntro();
 
   /* =====================================================
      5. SCROLL HINT (fades out after the first scroll)

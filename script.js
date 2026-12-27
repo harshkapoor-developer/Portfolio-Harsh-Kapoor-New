@@ -157,6 +157,15 @@
   }
 
   function preloadFrames() {
+    let settledCount = 0;
+    // Tell effects.js how many frames are done (used by the loader)
+    function reportProgress() {
+      settledCount++;
+      window.dispatchEvent(new CustomEvent("frameprogress", {
+        detail: { done: settledCount, total: FRAME_COUNT }
+      }));
+    }
+
     for (let i = 0; i < FRAME_COUNT; i++) {
       const img = new Image();
       img.decoding = "async";
@@ -167,6 +176,7 @@
         if (i === 0 || Math.abs(currentFrame - i) < 1.5) {
           needsRedraw = true;
         }
+        reportProgress();
       };
 
       img.onload = () => {
@@ -176,6 +186,9 @@
           markReady();
         }
       };
+
+      // A failed frame still counts as done so the loader never hangs
+      img.onerror = reportProgress;
 
       img.src = frameSrc(i);
     }
