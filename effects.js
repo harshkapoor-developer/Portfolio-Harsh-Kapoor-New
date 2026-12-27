@@ -372,4 +372,147 @@
     drawCard();
     requestAnimationFrame(cardLoop);
   }
+
+  /* =====================================================
+     7. COPILOT DEMO (simulated: no model is called)
+     Pick a question and a fixed sample run plays out:
+     retrieve, rerank, reason, then a typed answer.
+     ===================================================== */
+  var demoLog = document.getElementById("demo-log");
+  var demoLive = document.getElementById("demo-live");
+  var demoSteps = document.querySelectorAll(".demo-steps span");
+  var demoButtons = document.querySelectorAll(".demo-q");
+  var demoRunId = 0;
+
+  // Sample questions. Chunks are listed best match first.
+  var demoData = [
+    {
+      q: "How many days of paid leave do new joiners get?",
+      chunks: [
+        { src: "HR-Policy.pdf \u00b7 p.4", text: "New joiners accrue 1.5 paid leave days per month from the date of joining, credited monthly.", score: 0.94 },
+        { src: "HR-Policy.pdf \u00b7 p.5", text: "Leave accrued during probation can be used after the first 90 days, with manager approval.", score: 0.81 },
+        { src: "Onboarding-Guide.docx", text: "Check your leave balance in the HR portal under My Time Off.", score: 0.62 }
+      ],
+      answer: "New joiners accrue 1.5 paid leave days per month, credited monthly [1]. Leave earned during probation can be used after the first 90 days with manager approval [2]. You can check your balance in the HR portal under My Time Off [3]."
+    },
+    {
+      q: "How do I rotate an API key?",
+      chunks: [
+        { src: "Security-Handbook.pdf \u00b7 p.12", text: "API keys must be rotated every 90 days. Create the new key in the console before revoking the old one.", score: 0.95 },
+        { src: "Security-Handbook.pdf \u00b7 p.13", text: "After rotation, update the secret in the vault and redeploy the services that depend on it.", score: 0.88 },
+        { src: "Engineering-Runbook.md", text: "Never store keys in source control. Always read them from the secrets vault.", score: 0.67 }
+      ],
+      answer: "Create the new key in the console first, then revoke the old one. Keys must be rotated every 90 days [1]. Afterwards, update the secret in the vault and redeploy the services that use it [2]. Never keep keys in source control [3]."
+    },
+    {
+      q: "Who approves expense claims above \u20b950,000?",
+      chunks: [
+        { src: "Finance-Policy.pdf \u00b7 p.3", text: "Claims above \u20b950,000 need approval from the department head and the finance controller.", score: 0.93 },
+        { src: "Finance-Policy.pdf \u00b7 p.4", text: "Submit claims within 30 days of the expense, with receipts attached.", score: 0.76 },
+        { src: "Onboarding-Guide.docx", text: "Expense claims are submitted through the finance portal.", score: 0.58 }
+      ],
+      answer: "Claims above \u20b950,000 need approval from both the department head and the finance controller [1]. Submit them within 30 days with receipts attached [2], through the finance portal [3]."
+    }
+  ];
+
+  function demoDelay(ms) {
+    return new Promise(function (resolve) {
+      setTimeout(resolve, reduceMotion ? 0 : ms);
+    });
+  }
+
+  function demoSetStep(n) {
+    demoSteps.forEach(function (s, i) {
+      s.classList.toggle("done", i < n);
+      s.classList.toggle("on", i === n);
+    });
+  }
+
+  function demoEl(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  async function runDemo(index) {
+    var id = ++demoRunId;
+    var item = demoData[index];
+
+    demoButtons.forEach(function (b, i) {
+      b.setAttribute("aria-pressed", i === index ? "true" : "false");
+      b.disabled = true;
+    });
+    demoLog.textContent = "";
+    demoLive.textContent = "";
+    demoSetStep(-1);
+    demoLog.appendChild(demoEl("div", "demo-msg user", item.q));
+
+    // 1. Retrieve: hybrid search returns the chunks in a mixed order
+    demoSetStep(0);
+    await demoDelay(700);
+    if (id !== demoRunId) return;
+    var box = demoEl("div", "demo-chunks");
+    var mixed = [2, 0, 1];
+    var chunkEls = item.chunks.map(function (c, i) {
+      var el = demoEl("div", "demo-chunk");
+      var src = demoEl("b", "", "[" + (i + 1) + "] " + c.src);
+      el.appendChild(src);
+      el.appendChild(document.createElement("br"));
+      el.appendChild(document.createTextNode(c.text));
+      var sc = demoEl("div", "demo-score");
+      sc.appendChild(demoEl("span", "", "relevance"));
+      sc.appendChild(document.createElement("i"));
+      sc.appendChild(demoEl("span", "", "\u2014"));
+      el.appendChild(sc);
+      el.style.setProperty("--o", mixed[i]);
+      box.appendChild(el);
+      return el;
+    });
+    demoLog.appendChild(box);
+    await demoDelay(900);
+    if (id !== demoRunId) return;
+
+    // 2. Rerank: scores appear and the best chunk moves to the top
+    demoSetStep(1);
+    chunkEls.forEach(function (el, i) {
+      el.style.setProperty("--o", i);
+      el.querySelector(".demo-score i").style.setProperty("--w", Math.round(item.chunks[i].score * 100) + "%");
+      el.querySelector(".demo-score span:last-child").textContent = item.chunks[i].score.toFixed(2);
+      if (!reduceMotion) {
+        el.classList.remove("flash");
+        void el.offsetWidth;
+        el.classList.add("flash");
+      }
+    });
+    await demoDelay(1100);
+    if (id !== demoRunId) return;
+
+    // 3. Reason: the agent picks its sources
+    demoSetStep(2);
+    demoLog.appendChild(demoEl("div", "demo-trace", "Agent: grounding the answer in sources [1], [2], [3]"));
+    await demoDelay(900);
+    if (id !== demoRunId) return;
+
+    // 4. Answer: typed out
+    demoSetStep(3);
+    var bot = demoEl("div", "demo-msg bot");
+    demoLog.appendChild(bot);
+    if (reduceMotion) {
+      bot.textContent = item.answer;
+    } else {
+      for (var i = 1; i <= item.answer.length; i++) {
+        bot.textContent = item.answer.slice(0, i);
+        await new Promise(function (r) { setTimeout(r, 14); });
+        if (id !== demoRunId) return;
+      }
+    }
+    demoSetStep(4);
+    demoLive.textContent = "Answer: " + item.answer;
+    demoButtons.forEach(function (b) { b.disabled = false; });
+  }
+
+  demoButtons.forEach(function (b, i) {
+    b.addEventListener("click", function () { runDemo(i); });
+  });
 })();
