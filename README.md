@@ -42,10 +42,9 @@ All motion effects respect `prefers-reduced-motion`, and hover effects only run 
 ## Head tags
 `index.html` now has a meta description, theme colour, basic Open Graph tags and an inline "HK" favicon. To get a link preview image, add an `og:image` tag with the full URL of an image once the site is hosted.
 
-## Design (matches the mockup)
-- **Night-sky background** — navy gradient with a soft purple haze and twinkling star dots. The portrait canvas uses `mix-blend-mode: screen`, so the frames' black backdrop lets the sky show through. The frames themselves are unchanged.
+## Design (foreground matches the mockup)
 - **Hero layout** — pill with sparkle icon, two-line headline with a gradient on "Intelligent AI", icon chips (Python, React, FastAPI, LangChain, Docker), gradient View Projects button, stats card with a glowing top edge.
 - **Right cards** — Education, Experience (progress segments + animated waveform), Tech Stack and Quick Info (location and email), each with a cyan-to-violet glowing edge. Every other card on the page gets a softer version of the same edge.
 - **Navigation** — brand mark, gradient "Hire Me" pill, and an underline that follows the section you are in.
 
-The red glow inside the portrait frames still shows around the head. To make it purple like the mockup, the frames themselves would need to be regenerated.
+The background (black page behind the frame animation) is the original and is left untouched. Only the floating cards, text and foreground elements are styled.
