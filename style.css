@@ -132,13 +132,12 @@ a {
   place-items: center;
   width: 2.35rem;
   height: 2.35rem;
-  border: 1.5px solid #22d3ee;
   border-radius: 10px;
   font-size: 1.02rem;
   font-weight: 800;
-  color: #38d6f0;
-  background: rgba(34, 211, 238, 0.08);
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.3);
+  color: #ffffff;
+  background: linear-gradient(135deg, #38bdf8, #7a5cff);
+  box-shadow: 0 0 14px rgba(99, 140, 255, 0.45);
 }
 
 .brand-divider {
@@ -186,20 +185,19 @@ a {
 
 .nav-links a.active {
   font-weight: 700;
-  color: #38d6f0;
 }
 
 /* Gradient underline on the current section */
 .nav-links a::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.5rem;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, #22d3ee 18%, #22d3ee 82%, transparent);
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+  left: -0.55rem;
+  right: -0.55rem;
+  bottom: -0.95rem;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #22d3ee, #a855f7);
+  box-shadow: 0 0 10px rgba(124, 108, 255, 0.7);
   transform: scaleX(0);
   transition: transform 0.25s ease;
 }
@@ -214,9 +212,9 @@ a {
   font-size: 0.95rem;
   font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(90deg, #5b7cff, #a05cf0);
-  border: 0;
-  box-shadow: 0 0 22px rgba(124, 108, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: linear-gradient(90deg, #1fb5e0, #7a5cff);
+  border: 1.5px solid rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 22px rgba(79, 123, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -2947,4 +2945,79 @@ a {
     align-items: flex-start;
     text-align: left;
   }
+}
+
+/* =====================================================
+   SELECTED PROJECTS (reuses the .build-card layout)
+   ===================================================== */
+#projects .container {
+  max-width: 1380px;
+}
+
+.proj-blue   { --a: #3b9bff; --b: #22d3ee; }
+.proj-purple { --a: #a855f7; --b: #6366f1; }
+.proj-teal   { --a: #2dd4bf; --b: #38bdf8; }
+
+.proj-accent {
+  background: linear-gradient(90deg, #66b4ff, #c796ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tiny sparkles scattered around the title */
+.proj-title {
+  position: relative;
+}
+
+.proj-title::after {
+  content: "";
+  position: absolute;
+  inset: -1.4rem -2.4rem;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 8% 30%, rgba(94, 200, 255, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 4% 70%, rgba(94, 200, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 14% 88%, rgba(94, 200, 255, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 80% 12%, rgba(190, 150, 255, 0.8), transparent),
+    radial-gradient(2.5px 2.5px at 90% 22%, rgba(190, 150, 255, 0.95), transparent),
+    radial-gradient(1.5px 1.5px at 96% 48%, rgba(94, 200, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 88% 82%, rgba(190, 150, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 50% 96%, rgba(94, 200, 255, 0.7), transparent);
+}
+
+.proj-card {
+  gap: 0.9rem;
+  padding: 1.2rem 1.2rem 1.3rem;
+}
+
+.glass-card.proj-card::before {
+  opacity: 0.9;
+  background: linear-gradient(180deg, var(--a), color-mix(in srgb, var(--a) 45%, transparent) 50%, var(--b));
+}
+
+.proj-card .build-media {
+  aspect-ratio: 700 / 300;
+  border: 1.5px solid color-mix(in srgb, var(--a) 70%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--a) 16%, #0b0d10), #0a0c10);
+}
+
+.proj-card h3 {
+  margin-top: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.proj-card p {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: #aeb6c6;
+}
+
+.proj-card .tag-row span {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+  color: #e4ebf6;
+  background: color-mix(in srgb, var(--a) 14%, #0b0d10);
+  border-color: color-mix(in srgb, var(--a) 45%, transparent);
 }
