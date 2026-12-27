@@ -186,9 +186,9 @@ a {
 .nav-links a::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.45rem;
+  left: -0.5rem;
+  right: -0.5rem;
+  bottom: -0.95rem;
   height: 3px;
   border-radius: 3px;
   background: linear-gradient(90deg, #22d3ee, #a855f7);
@@ -207,7 +207,7 @@ a {
   font-size: 0.95rem;
   font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(90deg, #2f7bff, #7a5cff);
+  background: linear-gradient(90deg, #1fb5e0, #7a5cff);
   border: 1.5px solid rgba(56, 189, 248, 0.85);
   box-shadow: 0 0 22px rgba(79, 123, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -1988,5 +1988,682 @@ a {
 @media (max-width: 420px) {
   .mlops-row {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* =====================================================
+   FULL-STACK DASHBOARD DIAGRAMS
+   Everything inside .dash is sized in em, and .dash sets
+   1em = diagram width / 86, so the whole picture scales with the card.
+   ===================================================== */
+.pipeline-card-split {
+  grid-template-columns: minmax(0, 0.46fr) minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
+}
+
+.pipeline-card-split .pipeline-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2.1rem 1.8rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pipeline-card-split .pipeline-diagram {
+  padding: 1.6rem 1.5rem;
+  justify-content: center;
+}
+
+.grad-label {
+  font-weight: 600;
+  background: linear-gradient(90deg, #4aa8ff, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dash-defs {
+  position: absolute;
+}
+
+.dash-wrap {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.dash {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  font-size: 9px;
+  font-size: calc(100cqw / 86);
+  color: #eef1f8;
+}
+
+/* ---------- panels ---------- */
+.dpanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  padding: 1.05em 1em;
+  border-radius: 1.6em;
+  border: 0.08em solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, #202126, #141519);
+  box-shadow: 0 0.6em 1.6em rgba(0, 0, 0, 0.4), inset 0 0.06em 0 rgba(255, 255, 255, 0.08);
+}
+
+.dpanel-glow {
+  border-color: transparent;
+  background: linear-gradient(145deg, rgba(14, 70, 92, 0.88), rgba(18, 26, 56, 0.96) 55%, rgba(48, 30, 92, 0.88));
+  box-shadow: 0 0 2em -0.4em rgba(56, 189, 248, 0.35), 0 0 2em -0.4em rgba(168, 85, 247, 0.3);
+}
+
+.dpanel-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 0.14em;
+  background: linear-gradient(135deg, #22d3ee, #5b8cff 50%, #a855f7);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.dpanel-title {
+  text-align: center;
+  font-size: 1.25em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.darrow {
+  flex: none;
+  width: 3.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darrow svg {
+  width: 3.2em;
+  height: 1.4em;
+  filter: drop-shadow(0 0 0.3em rgba(56, 189, 248, 0.6));
+}
+
+.dash-1 .dp-notebook { width: 14.5em; }
+.dash-1 .dp-eval     { width: 44.4em; }
+.dash-1 .dp-infra    { width: 18.9em; }
+.dash-2 .darrow      { width: 3.4em; }
+.dash-2 .dp-note     { width: 13.4em; }
+.dash-2 .dp-testing  { width: 23.3em; }
+.dash-2 .dp-eval2    { width: 23.3em; }
+.dash-2 .dp-deploy   { width: 13.6em; }
+
+/* ---------- code window ---------- */
+.dcode {
+  border-radius: 0.9em;
+  overflow: hidden;
+  background: #101114;
+  border: 0.07em solid rgba(255, 255, 255, 0.16);
+}
+
+.dcode-bar {
+  display: flex;
+  gap: 0.4em;
+  padding: 0.5em 0.7em;
+  background: #25262b;
+}
+
+.dcode-bar i {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+}
+
+.dcode-bar .r { background: #ef4444; }
+.dcode-bar .y { background: #facc15; }
+.dcode-bar .g { background: #22c55e; }
+
+.dcode svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dbranch {
+  width: 5em;
+  height: auto;
+  margin: 0 auto;
+}
+
+.dlogos {
+  display: flex;
+  justify-content: center;
+  gap: 1.2em;
+}
+
+.dlogo svg {
+  width: 2.6em;
+  height: 2.6em;
+}
+
+/* ---------- small cards ---------- */
+.dcard {
+  min-width: 0;
+  padding: 0.7em 0.8em;
+  border-radius: 1em;
+  background: rgba(255, 255, 255, 0.05);
+  border: 0.07em solid rgba(255, 255, 255, 0.13);
+}
+
+.dcard-title {
+  margin-bottom: 0.4em;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #e8ecf5;
+}
+
+.dcard-sub {
+  font-size: 0.75em;
+  color: #9aa3b6;
+}
+
+.dbar {
+  display: block;
+  height: 0.5em;
+  margin: 0.55em 0;
+  border-radius: 0.3em;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.dbar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/* Eval & MLflow panel */
+.deval-r1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9em;
+}
+
+.deval-r2 {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 2.5fr;
+  gap: 0.9em;
+}
+
+.dc-acc {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+
+.dgauge {
+  flex: none;
+  width: 6.4em;
+}
+
+.dgauge svg,
+.dradar-s svg,
+.dradar-b svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dacc-bars {
+  flex: 1;
+  min-width: 0;
+}
+
+.dperf {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5em;
+}
+
+.dradar-s {
+  flex: none;
+  width: 5.2em;
+  align-self: center;
+}
+
+.dyaxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.55em;
+  color: #8a90a0;
+}
+
+.dbarchart {
+  flex: 1;
+  min-width: 0;
+  height: 5.6em;
+}
+
+.dbarchart svg,
+.dlivechart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dbig b {
+  font-size: 1.9em;
+  font-weight: 700;
+  color: #38d6f0;
+}
+
+.dbig small {
+  font-size: 0.9em;
+  color: #aeb6c8;
+}
+
+.dmini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4em;
+  margin-top: 0.5em;
+}
+
+.dmini span {
+  display: flex;
+  flex-direction: column;
+}
+
+.dmini small {
+  font-size: 0.72em;
+  color: #9aa3b6;
+}
+
+.dmini em {
+  font-style: normal;
+  font-size: 1.2em;
+  color: #ffffff;
+}
+
+.dlivechart {
+  height: 5.4em;
+}
+
+.dc-mlf {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.dmlf-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.dmlf-title {
+  font-size: 1.25em;
+  font-weight: 700;
+}
+
+.drun {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.45em 0;
+}
+
+.drun i {
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+}
+
+.dline {
+  flex: 1;
+  height: 0.4em;
+  border-radius: 0.3em;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dline.s { flex: 0.6; }
+
+.dtag {
+  width: 1.8em;
+  height: 0.5em;
+  border-radius: 0.3em;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dtag.g { background: #3fb37f; }
+.dtag.p { background: #8b6cff; }
+
+.dfork {
+  flex: none;
+  width: 6.6em;
+  height: auto;
+}
+
+/* Infrastructure list */
+.dp-infra {
+  gap: 0.6em;
+}
+
+.dp-infra .dpanel-title {
+  margin-bottom: 0.2em;
+}
+
+.dinfra {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.5em 0.7em;
+  border-radius: 0.7em;
+  font-size: 1.05em;
+  background: rgba(255, 255, 255, 0.05);
+  border: 0.07em solid rgba(255, 255, 255, 0.14);
+}
+
+.dinfra svg {
+  flex: none;
+  width: 1.9em;
+  height: 1.9em;
+}
+
+/* ---------- Full-Stack AI Apps panels ---------- */
+.dsteps {
+  padding: 0.5em 0.7em;
+  border-radius: 0.9em;
+  background: rgba(0, 0, 0, 0.3);
+  border: 0.07em solid rgba(255, 255, 255, 0.13);
+}
+
+.dsteps svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dtest-r2,
+.dtest-r3 {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 0.7em;
+}
+
+.dtest-r3 {
+  align-items: center;
+}
+
+.dtest {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.45em 0;
+}
+
+.dtest .dbar {
+  flex: 1;
+  margin: 0;
+}
+
+.dchk svg {
+  display: block;
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.dchk.off {
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  border: 0.1em solid #6b7080;
+}
+
+.dbadge {
+  padding: 0.15em 0.5em;
+  border-radius: 0.4em;
+  font-size: 0.7em;
+  font-weight: 700;
+  color: #d9ffe9;
+  background: #2f8f5f;
+}
+
+.dc-cov {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dc-cov svg {
+  width: 100%;
+  height: auto;
+}
+
+.dcov-num {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -1.9em;
+}
+
+.dcov-num b {
+  font-size: 1.3em;
+}
+
+.dcov-num small {
+  font-size: 0.72em;
+  color: #9aa3b6;
+}
+
+.dcross {
+  width: 100%;
+  height: auto;
+}
+
+.deval2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.9fr;
+  gap: 0.7em;
+  align-items: center;
+}
+
+.dradar-b {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  padding: 0 0.4em;
+}
+
+.deval2-right {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+}
+
+.deval2-right + .dstat { grid-column: 1; grid-row: 2; }
+.dstat + .dstat        { grid-column: 2; grid-row: 2; }
+
+.dstat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5em 0.3em;
+  border-radius: 0.8em;
+  background: rgba(0, 0, 0, 0.28);
+  border: 0.07em solid rgba(255, 255, 255, 0.14);
+}
+
+.dstat b {
+  font-size: 1.1em;
+}
+
+.dstat small {
+  font-size: 0.7em;
+  color: #9aa3b6;
+}
+
+.dscale {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.dscale small {
+  font-size: 0.72em;
+  color: #9aa3b6;
+}
+
+.dscale .dbar {
+  flex: 1;
+}
+
+.dli {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0.4em 0;
+  font-size: 0.75em;
+  color: #c3cad8;
+}
+
+.dli svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* Deploy panel */
+.dp-deploy {
+  align-items: center;
+}
+
+.dpill-deploy {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 0.9em;
+  border-radius: 2em;
+  background: linear-gradient(90deg, #1fb5e8, #7a5cff);
+  border: 0.1em solid rgba(125, 220, 255, 0.7);
+  box-shadow: 0 0 1.2em rgba(56, 189, 248, 0.5);
+}
+
+.drocket svg {
+  display: block;
+  width: 2em;
+  height: 2em;
+}
+
+.dpill-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.dpill-text b {
+  font-size: 1.3em;
+}
+
+.dpill-text small {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 0.8em;
+}
+
+.dpill-text .live {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #3fd47f;
+}
+
+.dvline {
+  width: 0.1em;
+  height: 2.4em;
+  background: rgba(56, 189, 248, 0.7);
+}
+
+.dcloud svg {
+  display: block;
+  width: 3.6em;
+  height: auto;
+}
+
+.dpill-prod {
+  margin-top: auto;
+  padding: 0.5em 1em;
+  border-radius: 1.5em;
+  font-size: 1.05em;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.08em solid rgba(255, 255, 255, 0.2);
+}
+
+/* Narrower cards: stack the panels, then the cards inside them */
+@container (max-width: 760px) {
+  .dash {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7em;
+    font-size: 13px;
+  }
+  .dash .dpanel {
+    width: auto !important;
+  }
+  .dash .darrow {
+    width: auto !important;
+    height: 2.2em;
+    transform: rotate(90deg);
+  }
+  .dash .dcode {
+    width: 100%;
+    max-width: 17em;
+    margin: 0 auto;
+  }
+  /* Keep the charts a sensible size when the panels are full width */
+  .dash .dc-cov svg,
+  .dash .dcross,
+  .dash .dradar-b svg {
+    max-width: 13em;
+    margin: 0 auto;
+  }
+}
+
+@container (max-width: 520px) {
+  .deval-r1,
+  .deval-r2,
+  .dtest-r2,
+  .dtest-r3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .pipeline-card-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pipeline-card-split .pipeline-info {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (max-width: 760px) {
+  .pipeline-card-split .pipeline-info {
+    padding: 1.5rem 1.2rem;
+  }
+  .pipeline-card-split .pipeline-diagram {
+    padding: 1.1rem 1rem;
   }
 }
