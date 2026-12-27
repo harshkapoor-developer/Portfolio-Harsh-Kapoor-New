@@ -129,7 +129,7 @@ a {
 .brand-monogram {
   font-size: 1.5rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #38bdf8, #8b7bff);
+  background: linear-gradient(90deg, #38bdf8 0%, #6d8bff 50%, #a855f7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -191,8 +191,8 @@ a {
   bottom: -0.45rem;
   height: 3px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #22d3ee, #3b82f6);
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+  background: linear-gradient(90deg, #22d3ee, #a855f7);
+  box-shadow: 0 0 10px rgba(124, 108, 255, 0.7);
   transform: scaleX(0);
   transition: transform 0.25s ease;
 }
@@ -673,12 +673,99 @@ a {
 .mt-md { margin-top: 0.9rem; }
 
 /* What I Build Cards */
+#expertise .container {
+  max-width: 1380px;
+}
+
+/* Centered heading: pill above a large title */
+.section-heading-center {
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.4rem;
+  text-align: center;
+}
+
+.section-heading.section-heading-center h2 {
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #ffffff;
+}
+
+/* Darker pill and a soft shadow so the heading stays readable over the portrait */
+.section-heading-center .arch-pill {
+  padding: 0.5rem 1.1rem 0.5rem 0.85rem;
+  font-size: 0.82rem;
+  color: #dfe5ef;
+  background: rgba(22, 23, 28, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.section-heading.section-heading-center h2 {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+}
+
+.build-accent {
+  background: linear-gradient(90deg, #5aa2ff, #b77bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Each card has its own glow colour (--a top, --b bottom) */
+.build-cyan   { --a: #22d3ee; --b: #3b82f6; }
+.build-violet { --a: #a855f7; --b: #6366f1; }
+.build-blue   { --a: #3b82f6; --b: #22d3ee; }
+.build-teal   { --a: #2dd4bf; --b: #38bdf8; }
+
 .build-card {
   position: relative;
-  padding: 1.35rem;
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.7rem;
+  border-radius: 26px;
+  border-color: rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(18, 19, 23, 0.92), rgba(11, 12, 15, 0.94));
+  box-shadow:
+    0 -12px 36px -22px var(--a),
+    0 12px 36px -22px var(--b),
+    -12px 0 32px -26px var(--a),
+    12px 0 32px -26px var(--b),
+    0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+.glass-card.build-card::before {
+  padding: 1.5px;
+  opacity: 0.95;
+  background: linear-gradient(180deg, var(--a), rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.06) 62%, var(--b));
+}
+
+.build-card:hover {
+  background: linear-gradient(180deg, rgba(22, 23, 28, 0.94), rgba(13, 14, 18, 0.96));
+}
+
+/* Picture panel at the top of the card */
+.build-media {
+  position: relative;
+  aspect-ratio: 480 / 255;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1b1c21, #131418);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.build-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.2));
 }
 
 .build-icon {
@@ -689,7 +776,19 @@ a {
   place-items: center;
   background: rgba(15, 23, 42, 0.55);
   border: 1px solid rgba(116, 178, 255, 0.28);
-  margin-bottom: 0.25rem;
+}
+
+.build-media .build-icon {
+  position: absolute;
+  left: 0.6rem;
+  top: 0.6rem;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  color: var(--a);
+  border: 1.5px solid var(--a);
+  background: color-mix(in srgb, var(--a) 20%, #0b1418);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--a) 35%, transparent);
 }
 
 .build-icon svg {
@@ -704,14 +803,40 @@ a {
 .icon-purple { color: #a855f7; }
 
 .build-card h3 {
-  font-size: 1rem;
+  margin-top: 0.35rem;
+  font-size: 1.3rem;
   font-weight: 700;
+  line-height: 1.25;
 }
 
 .build-card p {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  padding-right: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #b4bccb;
+}
+
+.build-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag-row span {
+  padding: 0.26rem 0.62rem;
+  font-size: 0.72rem;
+  color: #cfd6e4;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .card-arrow {
@@ -722,9 +847,20 @@ a {
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
+.build-card .card-arrow {
+  position: static;
+  flex: none;
+  font-size: 1.25rem;
+  color: var(--a);
+}
+
 .glass-card:hover .card-arrow {
   transform: translateX(3px);
   color: var(--cyan);
+}
+
+.build-card:hover .card-arrow {
+  color: var(--a);
 }
 
 /* Pipeline Cards */

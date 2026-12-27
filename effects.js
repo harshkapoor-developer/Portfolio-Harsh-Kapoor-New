@@ -181,7 +181,8 @@
     }, { threshold: 0.6 });
 
     document.querySelectorAll(".section-heading h2, .eyebrow-text").forEach(function (el) {
-      scrambleObserver.observe(el);
+      // Headings with styled words inside (like the gradient in "What I Build") stay as they are
+      if (el.children.length === 0) scrambleObserver.observe(el);
     });
   }
 
